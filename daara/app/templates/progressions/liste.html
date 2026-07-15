@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Progressions{% endblock %}
+{% block content %}
+    <h1>Progressions</h1>
+
+    <div class="toolbar">
+        <form method="get" action="{{ url_for('progressions.lister') }}" style="display:flex; gap:0.5rem;">
+            <select name="talibe">
+                <option value="">Tous les talibés</option>
+                {% for t in talibes %}
+                    <option value="{{ t.matricule }}" {% if t.matricule == talibe_matricule %}selected{% endif %}>{{ t.prenom }} {{ t.nom }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-secondary">Filtrer</button>
+            {% if talibe_matricule %}
+                <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">Réinitialiser</a>
+            {% endif %}
+        </form>
+        <a href="{{ url_for('progressions.creer') }}" class="btn btn-primary">+ Ajouter une progression</a>
+        <a href="{{ url_for('progressions.exporter', talibe=talibe_matricule) }}" class="btn btn-export">⬇ Exporter CSV</a>
+    </div>
+
+    {% if progressions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Sourate</th>
+                <th>Versets</th>
+                <th>Date d'évaluation</th>
+                <th>Talibé</th>
+                <th>Observations</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in progressions %}
+            <tr>
+                <td>{{ p.sourate }}</td>
+                <td>{{ p.nombre_versets }}</td>
+                <td>{{ p.date_evaluation.strftime('%d/%m/%Y') if p.date_evaluation else '-' }}</td>
+                <td>{{ p.talibe.prenom }} {{ p.talibe.nom }}</td>
+                <td>{{ p.observations or '-' }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('progressions.modifier', progression_id=p.id) }}" class="btn btn-secondary btn-sm">Modifier</a>
+                    <form class="inline" method="post" action="{{ url_for('progressions.supprimer', progression_id=p.id) }}">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Supprimer cette progression ?')">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-state">Aucune progression trouvée.</div>
+    {% endif %}
+{% endblock %}

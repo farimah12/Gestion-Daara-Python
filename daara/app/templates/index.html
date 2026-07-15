@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+    <h1>Tableau de bord</h1>
+    <p>Bienvenue dans le système de gestion de la Daara. Utilisez le menu ci-dessus pour gérer les maîtres, les classes, les talibés et leurs progressions.</p>
+    <div class="dashboard">
+        <div class="card-stat">
+            <div class="nombre">{{ stats.nb_maitres }}</div>
+            <div class="label">Maîtres</div>
+        </div>
+        <div class="card-stat">
+            <div class="nombre">{{ stats.nb_classes }}</div>
+            <div class="label">Classes</div>
+        </div>
+        <div class="card-stat">
+            <div class="nombre">{{ stats.nb_talibes }}</div>
+            <div class="label">Talibés</div>
+        </div>
+        <div class="card-stat">
+            <div class="nombre">{{ stats.nb_progressions }}</div>
+            <div class="label">Progressions</div>
+        </div>
+    </div>
+{% endblock %}

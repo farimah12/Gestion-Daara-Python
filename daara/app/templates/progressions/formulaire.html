@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Modifier' if progression else 'Nouvelle' }} progression{% endblock %}
+{% block content %}
+    <h1>{{ 'Modifier la progression' if progression else 'Nouvelle progression' }}</h1>
+
+    <div class="form-card">
+        <form method="post">
+            {{ form.csrf_token }}
+
+            <div class="form-group">
+                {{ form.talibe_matricule.label }}
+                {{ form.talibe_matricule() }}
+                {% if form.talibe_matricule.errors %}
+                    <div class="errors">{{ form.talibe_matricule.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.sourate.label }}
+                {{ form.sourate() }}
+                {% if form.sourate.errors %}
+                    <div class="errors">{{ form.sourate.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.nombre_versets.label }}
+                {{ form.nombre_versets() }}
+                {% if form.nombre_versets.errors %}
+                    <div class="errors">{{ form.nombre_versets.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.date_evaluation.label }}
+                {{ form.date_evaluation() }}
+                {% if form.date_evaluation.errors %}
+                    <div class="errors">{{ form.date_evaluation.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.observations.label }}
+                {{ form.observations(rows=4) }}
+            </div>
+
+            <div class="actions">
+                {{ form.submit(class="btn btn-primary") }}
+                <a href="{{ url_for('progressions.lister') }}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

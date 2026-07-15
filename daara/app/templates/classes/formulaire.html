@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Modifier' if classe else 'Nouvelle' }} classe{% endblock %}
+{% block content %}
+    <h1>{{ 'Modifier la classe' if classe else 'Nouvelle classe' }}</h1>
+
+    <div class="form-card">
+        <form method="post">
+            {{ form.csrf_token }}
+
+            <div class="form-group">
+                {{ form.code.label }}
+                {% if classe %}
+                    {{ form.code(readonly=true, value=classe.code) }}
+                {% else %}
+                    {{ form.code() }}
+                {% endif %}
+                {% if form.code.errors %}
+                    <div class="errors">{{ form.code.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.libelle.label }}
+                {{ form.libelle() }}
+                {% if form.libelle.errors %}
+                    <div class="errors">{{ form.libelle.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.niveau.label }}
+                {{ form.niveau() }}
+                {% if form.niveau.errors %}
+                    <div class="errors">{{ form.niveau.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.maitre_matricule.label }}
+                {{ form.maitre_matricule() }}
+                {% if form.maitre_matricule.errors %}
+                    <div class="errors">{{ form.maitre_matricule.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="actions">
+                {{ form.submit(class="btn btn-primary") }}
+                <a href="{{ url_for('classes.lister') }}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Modifier' if maitre else 'Nouveau' }} maître{% endblock %}
+{% block content %}
+    <h1>{{ 'Modifier le maître' if maitre else 'Nouveau maître' }}</h1>
+
+    <div class="form-card">
+        <form method="post">
+            {{ form.csrf_token }}
+
+            <div class="form-group">
+                {{ form.matricule.label }}
+                {% if maitre %}
+                    {{ form.matricule(readonly=true, value=maitre.matricule) }}
+                {% else %}
+                    {{ form.matricule() }}
+                {% endif %}
+                {% if form.matricule.errors %}
+                    <div class="errors">{{ form.matricule.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.prenom.label }}
+                {{ form.prenom() }}
+                {% if form.prenom.errors %}
+                    <div class="errors">{{ form.prenom.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.nom.label }}
+                {{ form.nom() }}
+                {% if form.nom.errors %}
+                    <div class="errors">{{ form.nom.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.telephone.label }}
+                {{ form.telephone() }}
+                {% if form.telephone.errors %}
+                    <div class="errors">{{ form.telephone.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="actions">
+                {{ form.submit(class="btn btn-primary") }}
+                <a href="{{ url_for('maitres.lister') }}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
